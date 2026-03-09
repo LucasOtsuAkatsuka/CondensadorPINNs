@@ -15,13 +15,7 @@ def get_constant(val):
     return lambda X: np.full((len(X), 1), val)
 
 def output_transform(x, y):
-    """
-    O SEGREDO: O Softplus atua como uma barreira que obriga a rede a manter
-    absolutamente TODAS as previsões estritamente positivas (>0).
-    Isto impede que a rede entre em colapso termodinâmico.
-    """
-    # Novo bias físico para impedir o "mínimo local reverso". Garante que a Água (TL) 
-    # e o Condensador (Tc) sempre iniciem mais quentes que o Ar (TG).
+
     bias = torch.tensor([
         0.4,                 # 0: Tc
         0.4, 0.0, 0.0, 0.5,  # 1-4: Torre 1 (TL, TG, Yw, Lw)
@@ -58,10 +52,9 @@ def main():
     data = dde.data.TimePDE(geomtime, pde_system, condicoes, num_domain=1500, num_boundary=300)
 
     net = dde.nn.FNN([2] + [64]*4 + [13], "tanh", "Glorot normal")
-    net.apply_output_transform(output_transform) # Aplica o Filtro de Positividade e Bias
+    net.apply_output_transform(output_transform)
     model = dde.Model(data, net)
     
-    # Pesos GIGANTES para as fronteiras, obrigando a rede a não as ignorar
     pesos = [1.0] * 13 + [100.0] * 13
     
     print("\n[Fase 1] Exploração Termodinâmica (Adam)...")

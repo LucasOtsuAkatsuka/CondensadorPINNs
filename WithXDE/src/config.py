@@ -1,7 +1,7 @@
 # Geometria e Tempo
-Z_T = 1.0       # Altura das torres
-L_c = 1.0       # Comprimento do condensador
-T_MAX = 2.0     # Tempo máximo de simulação
+Z_T = 1.0     
+L_c = 1.0       
+T_MAX = 2.0    
 
 # Constantes físicas
 C_PW = 1.0; C_PA = 0.24; C_PV = 0.45; H_VAP = 2.5
